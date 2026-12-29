@@ -1,0 +1,7 @@
+K$ = INKEY$
+IF LEN(K$) = 0 THEN
+    PRINT "NO KEY"
+ELSE
+    PRINT "KEY="; K$
+END IF
+END

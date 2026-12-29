@@ -1,0 +1,12 @@
+A = 6
+SELECT CASE A
+    CASE 1, 2
+        PRINT "SMALL"
+    CASE 3 TO 8
+        PRINT "RANGE"
+    CASE IS >= 10
+        PRINT "BIG"
+    CASE ELSE
+        PRINT "OTHER"
+END SELECT
+END

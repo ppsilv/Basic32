@@ -1,0 +1,32 @@
+REM TESTE 16 - ON ERROR, ERR, ERR$ E RESUME NEXT
+PASS = 0 : FAIL = 0
+DIM ITENS(1) AS INTEGER
+DIM X AS DOUBLE
+DIM Y AS INTEGER
+DIV_OK = 0 : BOUNDS_OK = 0
+ON ERROR GOTO TRATA_ERRO
+X = 10.0 / 0.0
+Y = ITENS(9)
+ON ERROR GOTO 0
+IF DIV_OK = 1 THEN
+    PRINT "PASS: divisao por zero DOUBLE capturada"
+    PASS = PASS + 1
+ELSE
+    PRINT "FAIL: divisao por zero nao capturada"
+    FAIL = FAIL + 1
+END IF
+IF BOUNDS_OK = 1 THEN
+    PRINT "PASS: limite de array capturado"
+    PASS = PASS + 1
+ELSE
+    PRINT "FAIL: limite de array nao capturado"
+    FAIL = FAIL + 1
+END IF
+PRINT "RESULTADO ERROS: "; PASS; " PASSOU | "; FAIL; " FALHOU"
+IF FAIL = 0 THEN PRINT "STATUS: ERROR HANDLING OK"
+END
+TRATA_ERRO:
+IF ERR = 5 THEN DIV_OK = DIV_OK + 1
+IF ERR = 14 THEN BOUNDS_OK = BOUNDS_OK + 1
+IF ERR$ = "division by zero" OR ERR$ = "array index out of bounds" THEN PRINT "PASS: ERR$ = "; ERR$
+RESUME NEXT

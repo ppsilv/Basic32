@@ -1,0 +1,6 @@
+PASS: ERR$ = division by zero
+PASS: ERR$ = array index out of bounds
+PASS: divisao por zero DOUBLE capturada
+PASS: limite de array capturado
+RESULTADO ERROS: 2 PASSOU | 0 FALHOU
+STATUS: ERROR HANDLING OK

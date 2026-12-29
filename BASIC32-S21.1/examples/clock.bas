@@ -1,0 +1,5 @@
+REM Clock service demonstration.
+PRINT "DATE = "; DATE$
+PRINT "TIME = "; TIME$
+PRINT "SECONDS SINCE MIDNIGHT = "; TIMER
+END

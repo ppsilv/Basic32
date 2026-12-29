@@ -1,0 +1,6 @@
+PASS: literais .5 e 2.
+PASS: precisao em soma decimal
+PASS: valor DOUBLE de magnitude elevada
+PASS: potencia negativa e fracionaria
+RESULTADO DOUBLE: 4 PASSOU | 0 FALHOU
+STATUS: DOUBLE PRECISAO OK

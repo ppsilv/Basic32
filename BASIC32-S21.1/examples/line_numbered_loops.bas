@@ -1,0 +1,6 @@
+10 FOR Y = 0 TO 1
+20 FOR X = 0 TO 2
+30 PRINT X; ","; Y; ";"
+40 NEXT X
+50 NEXT Y
+60 END

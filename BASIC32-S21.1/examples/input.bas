@@ -1,0 +1,12 @@
+REM BASIC-32 - INPUT e LINE INPUT
+
+INPUT "Quantos itens? "; COUNT
+INPUT "Primeiro valor, segundo valor e descricao: "; FIRST, SECOND, DESCRIPTION$
+LINE INPUT "Observacoes: "; NOTES$
+
+PRINT "COUNT = "; COUNT
+PRINT "VALUES = "; FIRST; ", "; SECOND
+PRINT "DESCRIPTION = "; DESCRIPTION$
+PRINT "NOTES = "; NOTES$
+
+END

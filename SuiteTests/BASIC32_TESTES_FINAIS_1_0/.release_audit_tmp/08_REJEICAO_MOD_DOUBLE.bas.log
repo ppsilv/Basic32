@@ -1,0 +1,3 @@
+/home/pdsilva/project/B_Basic32/SuiteTests/BASIC32_TESTES_FINAIS_1_0/08_REJEICAO_MOD_DOUBLE.bas:3:16: semantic error: type mismatch
+  3 | 30 RESULTADO = 5.0 MOD 2
+    |                ^

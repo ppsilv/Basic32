@@ -1,0 +1,3 @@
+/home/pdsilva/project/B_Basic32/SuiteTests/BASIC32_TESTES_FINAIS_1_0/07_REJEICAO_DOUBLE_PARA_INTEGER.bas:3:4: semantic error: type mismatch
+  3 | 30 INTEIRO = 3.5
+    |    ^

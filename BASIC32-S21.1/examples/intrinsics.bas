@@ -1,0 +1,25 @@
+REM BASIC-32 intrinsic function examples
+
+TEXT$ = "BASIC-32"
+PRINT "LEN = "; LEN(TEXT$)
+PRINT "LEFT = "; LEFT$(TEXT$, 5)
+PRINT "RIGHT = "; RIGHT$(TEXT$, 2)
+PRINT "MID = "; MID$(TEXT$, 2, 3)
+PRINT "INSTR = "; INSTR(TEXT$, "32")
+
+LETTER$ = CHR$(65)
+PRINT "CHR/ASC = "; ASC(LETTER$)
+PRINT "STR = "; STR$(-12345)
+PRINT "VAL = "; VAL("  +678  ")
+PRINT "SPACE = ["; SPACE$(3); "]"
+PRINT "STRING = "; STRING$(4, "x")
+
+PRINT "ABS = "; ABS(-9)
+PRINT "SGN = "; SGN(-12)
+PRINT "MIN = "; MIN(10, 20)
+PRINT "MAX = "; MAX(10, 20)
+PRINT "SQR = "; SQR(80)
+
+R = RND(10)
+PRINT "RND(10) = "; R
+END

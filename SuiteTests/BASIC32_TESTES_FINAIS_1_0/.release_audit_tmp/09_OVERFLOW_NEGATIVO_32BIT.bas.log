@@ -1,0 +1,3 @@
+PASS: limite inferior -2147483648 representado
+PASS: underflow abaixo de -2147483648 detectado
+STATUS: INTEGER UNDERFLOW OK

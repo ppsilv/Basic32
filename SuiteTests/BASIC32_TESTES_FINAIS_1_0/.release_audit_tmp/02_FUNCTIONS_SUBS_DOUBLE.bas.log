@@ -1,0 +1,4 @@
+PASS: parametro INTEGER promovido para DOUBLE e retorno DOUBLE
+PASS: SUB alterou array DOUBLE por referencia
+RESULTADO PROCEDIMENTOS: 2 PASSOU | 0 FALHOU
+STATUS: PROCEDIMENTOS DOUBLE OK

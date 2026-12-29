@@ -1,0 +1,16 @@
+REM BASIC-32 Stage 19: integer helpers and base conversions
+
+PRINT "GCD = "; GCD(48, 18)
+PRINT "LCM = "; LCM(12, 18)
+PRINT "CLAMP = "; CLAMP(50, 0, 30)
+PRINT "ISODD = "; ISODD(7)
+PRINT "ISEVEN = "; ISEVEN(8)
+
+PRINT "HEX = "; HEX$(255)
+PRINT "OCT = "; OCT$(64)
+PRINT "BIN = "; BIN$(13)
+PRINT "HEXVAL = "; HEXVAL("FF")
+PRINT "OCTVAL = "; OCTVAL("100")
+PRINT "BINVAL = "; BINVAL("1101")
+
+END

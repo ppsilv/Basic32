@@ -1,0 +1,16 @@
+REM BASIC-32 VM sample — etapa 5
+
+N = 5
+TOTAL = 0
+
+FOR I = 1 TO N
+    TOTAL = TOTAL + I
+NEXT I
+
+IF TOTAL = 15 THEN
+    PRINT "SUM = "; TOTAL
+ELSE
+    PRINT "UNEXPECTED RESULT"
+END IF
+
+END

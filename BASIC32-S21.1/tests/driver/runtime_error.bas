@@ -1,0 +1,3 @@
+VALUE = 10 / 0
+PRINT VALUE
+END

@@ -1,0 +1,40 @@
+BASIC-32 STAGE 21 - PACOTE DE TESTES PARA VALIDACAO DO CANDIDATO 1.0
+
+Arquivos:
+  BASIC32_TESTE_FINAL_STAGE21.bas  Suite principal com 11 grupos PASS/FAIL.
+  BASIC32_TESTE_INPUT_DOUBLE.bas  Teste interativo de INPUT para DOUBLE.
+  BASIC32_TESTE_OVERFLOW_I32.bas  Teste negativo: deve acusar overflow INTEGER.
+
+Como executar (no diretório onde está o executável basic32):
+
+  ./basic32 BASIC32_TESTE_FINAL_STAGE21.bas
+
+Resultado esperado da suite principal:
+  RESULTADO: 11 PASSOU | 0 FALHOU
+  STATUS: TODOS OS 11 TESTES PASSARAM!
+
+Teste INPUT DOUBLE:
+  ./basic32 BASIC32_TESTE_INPUT_DOUBLE.bas
+  Quando solicitado, digite: 3.125
+  Resultado esperado: PASS: INPUT DOUBLE OK
+
+Teste de overflow (NEGATIVO):
+  ./basic32 BASIC32_TESTE_OVERFLOW_I32.bas
+  Este programa NAO deve terminar normalmente. O resultado esperado e uma
+  mensagem de erro de runtime indicando "32-bit integer overflow". Se imprimir
+  "FAIL: OVERFLOW NAO FOI DETECTADO", o teste falhou.
+
+Teste de bytecode (roundtrip):
+  ./basic32 -c -o BASIC32_TESTE_FINAL_STAGE21.b32 BASIC32_TESTE_FINAL_STAGE21.bas
+  ./basic32 BASIC32_TESTE_FINAL_STAGE21.b32
+  O resultado deve ser o mesmo da execucao direta do .bas.
+
+Observacoes:
+  - O teste de overflow e separado intencionalmente porque uma falha de runtime
+    encerra o programa BASIC e nao permitiria continuar a suite principal.
+  - A suite verifica o limite INTEGER minimo (-2147483648) e maximo
+    (2147483647), mas nao tenta provocar overflow nela.
+  - A suite grava BASIC32_TESTE_IO_STAGE21.DAT no diretorio atual.
+  - Este pacote testa recursos de linguagem no BASIC-32 0.21.0; passar nele e
+    necessario, mas nao substitui a bateria interna de testes do projeto nem
+    a validacao dos exemplos fibo.bas e mandel.bas.

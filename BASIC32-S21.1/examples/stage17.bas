@@ -1,0 +1,26 @@
+REM BASIC-32 Stage 17 integration example
+OPTION BASE 1
+
+DIM VALUES(5) AS INTEGER
+FOR I = 1 TO 5
+    VALUES(I) = I * 2
+NEXT I
+
+SELECT CASE VALUES(3)
+    CASE 1, 2
+        PRINT "SMALL"
+    CASE 3 TO 8
+        PRINT "RANGE"
+    CASE IS >= 10
+        PRINT "BIG"
+    CASE ELSE
+        PRINT "OTHER"
+END SELECT
+
+PRINT UCASE$("Basic-32")
+PRINT LCASE$("Basic-32")
+PRINT LTRIM$("  left  ")
+PRINT RTRIM$("  right  ")
+PRINT TRIM$("  both  ")
+PRINT REVERSE$("BASIC")
+END

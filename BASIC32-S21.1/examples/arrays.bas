@@ -1,0 +1,24 @@
+REM BASIC-32 - Arrays inteiros e strings, com passagem por referencia
+
+DIM VALUES(3) AS INTEGER
+DIM NAMES$(2) AS STRING
+
+VALUES(0) = 10
+VALUES(1) = 20
+VALUES(2) = 30
+VALUES(3) = 40
+
+NAMES$(0) = "ANA"
+NAMES$(1) = "BIA"
+NAMES$(2) = "CAIO"
+
+SUB ADD_TO_FIRST(ITEMS())
+    ITEMS(0) = ITEMS(0) + 5
+END SUB
+
+CALL ADD_TO_FIRST(VALUES)
+
+PRINT "VALUES: "; VALUES(0); ", "; VALUES(1); ", "; VALUES(2); ", "; VALUES(3)
+PRINT "NAMES: "; NAMES$(0); ", "; NAMES$(1); ", "; NAMES$(2)
+
+END

@@ -1,0 +1,53 @@
+.TH BASIC32 1 "BASIC-32 0.21.0" "BASIC-32" "User Commands"
+.SH NAME
+basic32 \- compile, execute and debug BASIC-32 programs
+.SH SYNOPSIS
+.B basic32
+.RI [ options ]
+.I program.bas|program.b32
+.SH DESCRIPTION
+.B basic32
+compiles BASIC-32 source files and executes them in the BASIC-32 virtual
+machine. Portable .b32 bytecode files can be executed without recompiling the
+source.
+.SH OPTIONS
+.TP
+.BR -c , --compile-only
+Compile source to a .b32 file without executing it.
+.TP
+.BI -o " FILE"
+Choose the output bytecode file; requires -c.
+.TP
+.BR -v , --verbose
+Show compilation and execution phases.
+.TP
+.B --dump-bytecode
+Display generated or loaded bytecode instructions.
+.TP
+.BR -g , --debug
+Start the interactive BASIC debugger.
+.TP
+.BR -h , --help
+Display command-line help.
+.TP
+.B --version
+Display version information.
+.SH DEBUGGER
+The debugger supports step, next, finish, continue, break, delete, print
+(including ARRAY(INDEX)), backtrace, list, where, help and quit. See the installed BASIC-32 debugger
+documentation for details.
+.SH INSTALLATION
+Use make install to install the executable, specifications, conformance
+notes, examples and manual page. PREFIX and DESTDIR are supported; see
+INSTALL.md.
+.SH FILES
+.TP
+.I /usr/local/share/basic32/examples
+Installed BASIC-32 example programs (default prefix).
+.TP
+.I /usr/local/share/doc/basic32
+Language specifications and user documentation (default prefix).
+.SH SEE ALSO
+.BR make (1)
+.SH AUTHOR
+BASIC-32 project contributors.

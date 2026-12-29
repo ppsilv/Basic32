@@ -1,0 +1,82 @@
+BASIC-32 - BATERIA COMPLEMENTAR DE VALIDACAO PARA 1.0
+====================================================
+Versao-alvo: BASIC-32 0.21.0 (Stage 21)
+
+IMPORTANTE
+----------
+Estes testes complementam a bateria anterior de 11 grupos. Eles nao
+substituem a suite interna do projeto (make test), nem por si so autorizam
+a promocao para 1.0.
+
+COMO EXECUTAR
+-------------
+1. Extraia esta pasta.
+2. Entre nesta pasta no terminal.
+3. Confirme: basic32 --version
+   O esperado e BASIC-32 0.21.0.
+4. Execute os testes positivos:
+   basic32 01_DOUBLE_LIMITES_E_PRECISAO.bas
+   basic32 02_FUNCTIONS_SUBS_DOUBLE.bas
+   basic32 03_DATA_RESTORE_DOUBLE.bas
+   basic32 04_FILESYSTEM_APPEND_EOF_BINARY.bas
+   basic32 05_ERROR_HANDLING_RESUME.bas
+
+Cada teste positivo deve terminar com 0 FALHOU e imprimir STATUS ... OK.
+
+TESTES NEGATIVOS (REJEICAO ESPERADA)
+------------------------------------
+Execute separadamente:
+   basic32 06_REJEICAO_CONVERSAO_INVALIDA.bas
+   basic32 07_REJEICAO_MOD_DOUBLE.bas
+
+IMPORTANTE: esses dois programas DEVEM ser rejeitados durante a compilacao.
+Se forem executados sem erro, isso indica uma falha de verificacao semantica.
+O texto do diagnostico pode variar; o criterio e terminar com codigo diferente
+ de zero e nao executar o programa.
+
+BYTECODE E COMPATIBILIDADE ANTIGA
+---------------------------------
+Execute:
+   ./run_bytecode_audit.sh
+
+O script compara a saida do programa BASIC com a saida do bytecode compilado
+(.b32), executa os exemplos fibo.bas, mandel.bas e floating_point.bas, e tenta
+carregar bytecodes antigos B32C 1.0, 1.1, 1.2, 1.3 e 1.4 incluidos em
+legacy_bytecode_fixtures/.
+
+Se o comando nao estiver no PATH:
+   BASIC32=/caminho/para/basic32 ./run_bytecode_audit.sh
+
+ARQUIVOS CRIADOS
+----------------
+O teste de filesystem cria:
+   B32_RELEASE_AUDIT_TEXT.TXT
+   B32_RELEASE_AUDIT_DATA.BIN
+Podem ser apagados depois da validacao.
+
+RESULTADO A ENVIAR
+------------------
+Envie a saida completa dos testes 01 a 05, o resultado dos dois testes
+negativos e a saida de ./run_bytecode_audit.sh.
+Nao envie apenas PASS/FAIL resumido se houver diagnostico de erro.
+
+EXECUCAO AUTOMATICA DA BATERIA COMPLEMENTAR
+-------------------------------------------
+Com o executavel basic32 no PATH:
+   ./run_release_checks.sh
+
+Ou informando o caminho completo:
+   BASIC32=/caminho/para/basic32 ./run_release_checks.sh
+
+O script executa os testes 01 a 05, o INPUT DOUBLE (com entradas predefinidas),
+os dois testes de rejeicao semantica, o underflow INTEGER negativo, a
+comparacao .bas/.b32 e a carga dos bytecodes antigos.
+
+O QUE AINDA FALTA PARA A VERSAO 1.0
+-----------------------------------
+Esta bateria complementar passou no ambiente de preparacao, mas a liberacao
+1.0 ainda depende da repeticao no MegaPC e da suite integral do codigo-fonte.
+Consulte PENDENCIAS_PARA_V1_0.md.
+Na raiz do projeto-fonte, execute:
+   make clean && make
+Depois envie a saida completa, mesmo que termine com sucesso.
