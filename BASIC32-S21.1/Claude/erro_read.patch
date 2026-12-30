@@ -1,0 +1,13 @@
+diff -ru a/src/vm/vm.c b/src/vm/vm.c
+--- a/src/vm/vm.c	2026-12-30 19:19:06.647013896 -0300
++++ b/src/vm/vm.c	2026-12-30 19:19:06.687792656 -0300
+@@ -132,6 +132,9 @@
+         case VM_ERROR_CONSOLE:
+         case VM_ERROR_INVALID_INTRINSIC_ARGUMENT:
+         case VM_ERROR_NUMERIC_CONVERSION:
++        case VM_ERROR_OUT_OF_DATA:
++        case VM_ERROR_DATA_TYPE:
++        case VM_ERROR_CLOCK:
+             return 1;
+         default:
+             return 0;

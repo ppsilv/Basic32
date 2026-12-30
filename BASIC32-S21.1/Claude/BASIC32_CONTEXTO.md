@@ -56,17 +56,19 @@ Ctrl-C interrompe o programa (confirmado pelo autor).
 - Onde roda hoje: só Linux ou também no Rigel? Arquivos de plataforma do Rigel e Makefile.
 - Outros erros a corrigir (programa .bas, saída obtida, saída esperada).
 
-## Suíte de testes e defeitos encontrados (29/12/2026, defeitos 3 e 4 em aberto)
-suite_test.bas: com as correções 1 e 2: 110 ok, 1 falha (209). Mesmo resultado via .b32 e com ASan.
+## Suíte de testes e defeitos encontrados (29/12/2026, todos corrigidos por patch)
+suite_test.bas: com os 4 patches: 112 ok, 0 falhas. Mesmo resultado via .b32 e com ASan.
 1. CORRIGIDO (do_inicio.patch; conferir se já foi aplicado): DO WHILE/UNTIL no início.
    parser.c, semantic.c, codegen.c. Testes 512 e 513 voltaram para suite_test.bas.
 2. CORRIGIDO (for_limite.patch, aplicar depois do do_inicio.patch; conferir se já foi aplicado):
    FOR nos limites do INTEGER. compile_for() em codegen.c. No limite, a variável fica com o
    último valor usado (não há valor "um passo além").
-3. READ além do fim não é capturado por ON ERROR (a SPEC-DATA diz que deveria).
-   vm_error_is_recoverable() em vm.c não lista VM_ERROR_OUT_OF_DATA nem VM_ERROR_DATA_TYPE.
-   teste_read_fim.bas
-4. Estouro de DOUBLE dá erro de "string não é inteiro válido" em vez de overflow. Teste 209.
+3. CORRIGIDO (erro_read.patch): READ além do fim, tipo errado em READ e falha de relógio
+   agora são capturados por ON ERROR. vm_error_is_recoverable() em vm.c. Teste 609.
+4. CORRIGIDO (erro_double.patch): estouro de DOUBLE dá o erro 35, "DOUBLE overflow or invalid
+   result". Novo código no fim do enum em vm.h. Teste 209.
+Ordem dos patches: do_inicio, for_limite, erro_read, erro_double.
+Pendente: acrescentar o código 35 na SPEC-ERRORS.md.
 
 ## Forma de entrega preferida
 Correções em arquivo .patch (o autor gostou).

@@ -128,13 +128,13 @@ FOR I = 1 TO 1000
   D = D * 2.0
 NEXT I
 CALL CHK(208, D > 1000000.0)
-REM estouro de DOUBLE deve avisar "overflow" (erro 4)
+REM estouro de DOUBLE deve avisar "overflow" (erro 35)
 EC = 0
 FOR I = 1 TO 100
   D = D * 2.0
   IF EC <> 0 THEN EXIT FOR
 NEXT I
-CALL CHK(209, EC = 4)
+CALL CHK(209, EC = 35)
 D = 1.0
 FOR I = 1 TO 1000
   D = D / 2.0
@@ -341,7 +341,8 @@ NEXT I
 RESTORE DADOS
 READ X, D, Y$
 CALL CHK(608, X = -2147483648 AND D = -0.5 AND Y$ = "a,b")
-REM 609 (READ alem do fim) esta em teste_read_fim.bas: hoje aborta
+EC = 0 : READ X
+CALL CHK(609, EC = 31)
 RESTORE DADOS
 READ X
 CALL CHK(610, X = -2147483648)

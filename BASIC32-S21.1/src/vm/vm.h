@@ -53,7 +53,8 @@ typedef enum {
     VM_ERROR_OUT_OF_DATA,
     VM_ERROR_DATA_TYPE,
     VM_ERROR_CLOCK,
-    VM_ERROR_KEYBOARD
+    VM_ERROR_KEYBOARD,
+    VM_ERROR_DOUBLE_RANGE
 } B32_VM_ERROR;
 
 typedef struct {

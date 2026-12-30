@@ -131,7 +131,11 @@ static int vm_error_is_recoverable(B32_VM_ERROR error)
         case VM_ERROR_INVALID_FILE_POSITION:
         case VM_ERROR_CONSOLE:
         case VM_ERROR_INVALID_INTRINSIC_ARGUMENT:
+        case VM_ERROR_DOUBLE_RANGE:
         case VM_ERROR_NUMERIC_CONVERSION:
+        case VM_ERROR_OUT_OF_DATA:
+        case VM_ERROR_DATA_TYPE:
+        case VM_ERROR_CLOCK:
             return 1;
         default:
             return 0;
@@ -256,7 +260,7 @@ static int push_double(B32_VM *vm, double real,
     B32_VALUE value;
 
     if (real != real || real > DBL_MAX || real < -DBL_MAX) {
-        vm_fail(vm, VM_ERROR_NUMERIC_CONVERSION, instruction_pc);
+        vm_fail(vm, VM_ERROR_DOUBLE_RANGE, instruction_pc);
         return 0;
     }
     b32_value_init(&value);
@@ -560,7 +564,7 @@ static int vm_binary_arithmetic(B32_VM *vm, B32_OPCODE opcode,
                     if (errno == EDOM || errno == ERANGE ||
                         real_power != real_power || real_power > DBL_MAX ||
                         real_power < -DBL_MAX) {
-                        vm_fail(vm, VM_ERROR_NUMERIC_CONVERSION,
+                        vm_fail(vm, VM_ERROR_DOUBLE_RANGE,
                                 instruction_pc);
                     } else {
                         (void)push_double(vm, real_power, instruction_pc);
@@ -4411,6 +4415,8 @@ const char *vm_error_string(B32_VM_ERROR error)
         case VM_ERROR_OUT_OF_DATA: return "READ has exhausted the DATA items";
         case VM_ERROR_DATA_TYPE: return "DATA item type does not match READ target";
         case VM_ERROR_CLOCK: return "clock service is unavailable or failed";
+        case VM_ERROR_DOUBLE_RANGE:
+            return "DOUBLE overflow or invalid result";
         default: return "unknown VM error";
     }
 }
