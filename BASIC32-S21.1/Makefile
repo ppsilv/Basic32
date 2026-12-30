@@ -103,9 +103,9 @@ install: basic32
 	mkdir -p "$(DESTDIR)$(EXAMPLESDIR)"
 	mkdir -p "$(DESTDIR)$(MANDIR)"
 	cp "$(BASIC32_EXE)" "$(DESTDIR)$(BINDIR)/basic32"
-	cp README.md INSTALL.md VERSION CONFORMANCE.md PORTABILITY-MATRIX.md \
-		RELEASE-CHECKLIST.md RELEASE-NOTES-0.20.0.md RELEASE-NOTES-0.20.1.md RELEASE-NOTES-0.21.0.md "$(DESTDIR)$(DOCDIR)/"
-	cp SPEC-*.md "$(DESTDIR)$(DOCDIR)/"
+	cp README.md ./docs/INSTALL.md ./docs/VERSION ./docs/CONFORMANCE.md PORTABILITY-MATRIX.md \
+		./docs/RELEASE-CHECKLIST.md ./docs/RELEASE-NOTES-0.20.0.md ./docs/RELEASE-NOTES-0.20.1.md ./docs/RELEASE-NOTES-0.21.0.md "$(DESTDIR)$(DOCDIR)/"
+	cp ./docs/SPEC-*.md "$(DESTDIR)$(DOCDIR)/"
 	cp docs/*.md "$(DESTDIR)$(DOCDIR)/"
 	cp examples/*.bas "$(DESTDIR)$(EXAMPLESDIR)/"
 	cp man/basic32.1 "$(DESTDIR)$(MANDIR)/basic32.1"

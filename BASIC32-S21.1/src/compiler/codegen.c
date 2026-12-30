@@ -1323,6 +1323,9 @@ static int compile_for(CODEGEN_CONTEXT *context, const AST_NODE *node)
     unsigned long after_condition;
     unsigned long exit_jump;
     unsigned long exit_address;
+    unsigned long negative_limit;
+    unsigned long after_limit;
+    unsigned long limit_jump;
     B32_LOOP_CONTEXT loop;
 
     start_expr = node->first_child;
@@ -1394,6 +1397,38 @@ static int compile_for(CODEGEN_CONTEXT *context, const AST_NODE *node)
         b32_memory_free(loop.breaks);
         return 0;
     }
+    /* antes de somar o STEP, sai do laco se a soma estouraria o INTEGER:
+       STEP >= 0: segue so se var <=  2147483647 - step
+       STEP <  0: segue so se var >= -2147483648 - step */
+    (void)emit(context, BC_LOAD_TEMPORARY, node, 0L, step_temp, 0UL,
+               (const char *)0, 0UL);
+    (void)emit(context, BC_PUSH_I32, node, 0L, 0UL, 0UL,
+               (const char *)0, 0UL);
+    (void)emit_simple(context, BC_GREATER_EQUAL, node);
+    negative_limit = emit_jump_placeholder(context, BC_JUMP_IF_FALSE, node);
+    (void)emit(context, BC_LOAD_VARIABLE, node, 0L,
+               (unsigned long)storage, 0UL, node->text, node->text_length);
+    (void)emit(context, BC_PUSH_I32, node, 2147483647L, 0UL, 0UL,
+               (const char *)0, 0UL);
+    (void)emit(context, BC_LOAD_TEMPORARY, node, 0L, step_temp, 0UL,
+               (const char *)0, 0UL);
+    (void)emit_simple(context, BC_SUBTRACT, node);
+    (void)emit_simple(context, BC_LESS_EQUAL, node);
+    after_limit = emit_jump_placeholder(context, BC_JUMP, node);
+    patch_jump(context, negative_limit,
+               context->owner->bytecode.instruction_count);
+    (void)emit(context, BC_LOAD_VARIABLE, node, 0L,
+               (unsigned long)storage, 0UL, node->text, node->text_length);
+    (void)emit(context, BC_PUSH_I32, node, -2147483647L - 1L, 0UL, 0UL,
+               (const char *)0, 0UL);
+    (void)emit(context, BC_LOAD_TEMPORARY, node, 0L, step_temp, 0UL,
+               (const char *)0, 0UL);
+    (void)emit_simple(context, BC_SUBTRACT, node);
+    (void)emit_simple(context, BC_GREATER_EQUAL, node);
+    patch_jump(context, after_limit,
+               context->owner->bytecode.instruction_count);
+    limit_jump = emit_jump_placeholder(context, BC_JUMP_IF_FALSE, node);
+
     (void)emit(context, BC_LOAD_VARIABLE, node, 0L,
                (unsigned long)storage, 0UL, node->text, node->text_length);
     (void)emit(context, BC_LOAD_TEMPORARY, node, 0L, step_temp, 0UL,
@@ -1405,6 +1440,7 @@ static int compile_for(CODEGEN_CONTEXT *context, const AST_NODE *node)
                (const char *)0, 0UL);
     exit_address = context->owner->bytecode.instruction_count;
     patch_jump(context, exit_jump, exit_address);
+    patch_jump(context, limit_jump, exit_address);
     pop_loop(context, &loop, exit_address);
     return context->owner->error == CODEGEN_ERROR_NONE;
 }
@@ -1453,9 +1489,17 @@ static int compile_do(CODEGEN_CONTEXT *context, const AST_NODE *node)
     unsigned long start;
     unsigned long exit_address;
     unsigned long conditional_jump;
+    const AST_NODE *pre_condition;
+    unsigned long pre_exit;
     B32_LOOP_CONTEXT loop;
 
+    pre_condition = (const AST_NODE *)0;
+    pre_exit = 0UL;
     body = node->first_child;
+    if (node->number != 0UL && body != (const AST_NODE *)0) {
+        pre_condition = body;
+        body = body->next;
+    }
     condition = (body != (const AST_NODE *)0) ? body->next :
                 (const AST_NODE *)0;
     if (body == (const AST_NODE *)0) {
@@ -1464,6 +1508,16 @@ static int compile_do(CODEGEN_CONTEXT *context, const AST_NODE *node)
     }
     push_loop(context, &loop, AST_DO);
     start = context->owner->bytecode.instruction_count;
+    if (pre_condition != (const AST_NODE *)0) {
+        if (!compile_expression(context, pre_condition)) {
+            b32_memory_free(loop.breaks);
+            context->loops = loop.previous;
+            return 0;
+        }
+        pre_exit = emit_jump_placeholder(context,
+            (node->number == (unsigned long)TOK_UNTIL) ?
+                BC_JUMP_IF_TRUE : BC_JUMP_IF_FALSE, node);
+    }
     if (!compile_block(context, body)) {
         b32_memory_free(loop.breaks);
         context->loops = loop.previous;
@@ -1496,6 +1550,9 @@ static int compile_do(CODEGEN_CONTEXT *context, const AST_NODE *node)
                    (const char *)0, 0UL);
     }
     exit_address = context->owner->bytecode.instruction_count;
+    if (pre_condition != (const AST_NODE *)0) {
+        patch_jump(context, pre_exit, exit_address);
+    }
     pop_loop(context, &loop, exit_address);
     return context->owner->error == CODEGEN_ERROR_NONE;
 }

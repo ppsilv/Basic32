@@ -1276,9 +1276,19 @@ static int analyze_do(SEMANTIC_CONTEXT *context, AST_NODE *node)
 {
     AST_NODE *body;
     AST_NODE *condition;
+    unsigned long first;
 
-    body = child_at(node, 0UL);
-    condition = child_at(node, 1UL);
+    first = 0UL;
+    if (node->number != 0UL) {
+        condition = child_at(node, 0UL);
+        if (!require_integer(context, analyze_expression(context, condition),
+                             condition)) {
+            return 0;
+        }
+        first = 1UL;
+    }
+    body = child_at(node, first);
+    condition = child_at(node, first + 1UL);
     context->do_depth++;
     if (!analyze_block(context, body)) {
         context->do_depth--;

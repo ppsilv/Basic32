@@ -134,8 +134,7 @@ int main(int argc, char **argv)
     }
 
     if (show_version) {
-        write_line(&console, "BASIC-32 Copyright(C) 2026,2027 pdsilva(aka pgordao)");
-        write_text(&console, "BASIC-32 Version "); 
+        write_text(&console, "BASIC-32 ");
         write_line(&console, B32_VERSION_STRING);
         return 0;
     }

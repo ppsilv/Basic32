@@ -1080,7 +1080,23 @@ static AST_NODE *parse_do(PARSER *parser)
     start = parser->current;
     parser_advance(parser);
     node = ast_new(parser, AST_DO, &start);
-    if (node == (AST_NODE *)0 || !parser_expect(parser, TOK_EOL)) {
+    if (node == (AST_NODE *)0) {
+        return (AST_NODE *)0;
+    }
+    /* condicao no inicio: number guarda TOK_WHILE/TOK_UNTIL (0 = nenhuma) */
+    node->number = 0UL;
+    if (parser->current.type == TOK_UNTIL ||
+        parser->current.type == TOK_WHILE) {
+        node->number = (unsigned long)parser->current.type;
+        parser_advance(parser);
+        condition = parse_expression(parser);
+        if (condition == (AST_NODE *)0) {
+            ast_destroy(node);
+            return (AST_NODE *)0;
+        }
+        ast_append(node, condition);
+    }
+    if (!parser_expect(parser, TOK_EOL)) {
         ast_destroy(node);
         return (AST_NODE *)0;
     }
