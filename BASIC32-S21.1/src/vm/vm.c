@@ -3924,7 +3924,7 @@ void vm_init(B32_VM *vm, const B32_BYTECODE *bytecode,
     memset(vm, 0, sizeof(B32_VM));
     vm->bytecode = bytecode;
     vm->status = VM_STATUS_READY;
-    vm->step_limit = 10000000UL;
+    vm->step_limit = 0UL;   /* 0 = sem limite */
     vm->random_state = 1UL;
     b32_stack_init(&vm->stack, 65536UL);
     if (console != (const B32_CONSOLE *)0) {
@@ -4013,7 +4013,7 @@ int vm_run(B32_VM *vm)
     }
     vm->status = VM_STATUS_RUNNING;
     while (vm->status == VM_STATUS_RUNNING && vm->error == VM_ERROR_NONE) {
-        if (vm->steps >= vm->step_limit) {
+        if (vm->step_limit != 0UL && vm->steps >= vm->step_limit) {
             vm_fail(vm, VM_ERROR_STEP_LIMIT, vm->pc);
             break;
         }
@@ -4028,7 +4028,7 @@ int vm_run(B32_VM *vm)
 
 static int vm_debug_execute_one(B32_VM *vm)
 {
-    if (vm->steps >= vm->step_limit) {
+    if (vm->step_limit != 0UL && vm->steps >= vm->step_limit) {
         vm_fail(vm, VM_ERROR_STEP_LIMIT, vm->pc);
         return 0;
     }

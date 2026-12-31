@@ -98,6 +98,10 @@ $(BASIC32_EXE): FORCE $(COMPILER_SOURCES) $(VM_RUNTIME_SOURCES) $(PLATFORM_SOURC
 basic32: $(BASIC32_EXE)
 
 install: basic32
+	sudo cp build/basic32 /usr/local/bin/.
+	@echo "Installed"
+	
+intall1:
 	mkdir -p "$(DESTDIR)$(BINDIR)"
 	mkdir -p "$(DESTDIR)$(DOCDIR)"
 	mkdir -p "$(DESTDIR)$(EXAMPLESDIR)"
